@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive User Registration From</title>
+    <title>Interactive User Registration Form</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {
@@ -111,8 +111,9 @@
                         </div>
                         <div class="ml-3">
                             <label for="terms" class="text-sm text-gray-700">
-                                I accept the <a href="#" class="text-indigo-600 hover:underline">Terms and Conditions</a>
+                                I accept the Terms and Conditions
                             </label>
+                            <p class="mt-1 text-xs text-gray-500">Demo only: there are no real terms, and your details are saved only in this browser.</p>
                             <div id="terms-error" class="mt-1 text-xs text-red-500 hidden">You must accept the terms</div>
                         </div>
                     </div>
@@ -407,13 +408,24 @@
                     savedInfo.classList.remove('hidden');
                     const userData = JSON.parse(savedData);
                     
-                    displayData.innerHTML = `
-                        <p><strong>Name:</strong> ${userData.name}</p>
-                        <p><strong>Email:</strong> ${userData.email}</p>
-                        <p><strong>Password:</strong> ${userData.password}</p>
-                        <p><strong>Date of Birth:</strong> ${userData.dob}</p>
-                        <p class="text-xs opacity-75 mt-1">Registered on: ${new Date(userData.registrationDate).toLocaleString()}</p>
-                    `;
+                    // Build with textContent so saved values are never parsed as HTML
+                    displayData.textContent = '';
+                    [
+                        ['Name:', userData.name],
+                        ['Email:', userData.email],
+                        ['Password:', userData.password],
+                        ['Date of Birth:', userData.dob]
+                    ].forEach(([label, value]) => {
+                        const line = document.createElement('p');
+                        const title = document.createElement('strong');
+                        title.textContent = label;
+                        line.append(title, ` ${value}`);
+                        displayData.append(line, '\n');
+                    });
+                    const registered = document.createElement('p');
+                    registered.className = 'text-xs opacity-75 mt-1';
+                    registered.textContent = `Registered on: ${new Date(userData.registrationDate).toLocaleString()}`;
+                    displayData.append(registered);
                 }
             }
         });
