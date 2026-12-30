@@ -20,7 +20,7 @@ This was fun to build! I created a real-time password strength analyzer that cha
 I also added a little eye icon so users can peek at their password if they want to double-check what they typed.
 
 **⚡ Smart Validation:**
-I implemented real-time validation that gives instant feedback. As soon as you start typing, the form tells you if something's wrong. The borders turn red for errors and green when everything looks good.
+When you press "Register Now", the form checks every field. Fields with problems show an error message, text inputs get a red border, and valid ones turn green. The password strength meter is the part that updates live while you type.
 
 **💾 Data Storage:**
 I used localStorage to save form data (don't worry, I don't store the actual password - just show bullets for security). Users can view their saved info and even copy it to clipboard, which I thought was a nice touch.
@@ -54,7 +54,7 @@ This was honestly the most fun part to code. My algorithm checks:
 ## How to Use It 📖
 
 1. Just open `index.html` in your browser - that's it!
-2. Fill out the form and watch the real-time validation work
+2. Fill out the form and submit it to see the validation messages
 3. Try different passwords to see the strength meter change colors
 4. Submit the form to see the success animation
 5. Check out your saved data at the bottom
@@ -63,9 +63,9 @@ This was honestly the most fun part to code. My algorithm checks:
 
 You can see my form in action here: [Live Demo](https://saurabhrajendra7584.github.io/sd-user-registration-form/)
 
-*Built with ❤️ and  by [Saurabh](https://github.com/SaurabhRajendra7584)*
+*Built with ❤️ by [Saurabh](https://github.com/SaurabhRajendra7584)*
 
-## 👨‍� Developer
+## 👨‍💻 Developer
 
 **Saurabh Rajendra Dubey**
 - GitHub: [@SaurabhRajendra7584](https://github.com/SaurabhRajendra7584)
@@ -73,22 +73,10 @@ You can see my form in action here: [Live Demo](https://saurabhrajendra7584.gith
 
 ## 📄 License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is open source and available under the [MIT License](https://opensource.org/licenses/MIT).
 
 Give a ⭐️ if this project helped you learn about form validation and web development!
 
 ---
 
-*Built using HTML, CSS & JavaScript*
-- Password encryption and security improvements
-- Multi-user support
-- Data export capabilities
-- Enhanced accessibility features
-
-## 📄 License
-
-This project is open source and available under the [MIT License](https://opensource.org/licenses/MIT).
-
----
-
-**Made with ❤️ using HTML, CSS, and JavaScript**
+*Built using HTML, Tailwind CSS & JavaScript*
